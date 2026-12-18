@@ -11,6 +11,8 @@
  *   `title: { content: 'Hello', size: 96 }`
  * - **`false`** removes it: `grain: false`
  *
+ * A layer inside a `group` takes them too (1.10.0), so `figure: { motion }` reaches a figure a recipe draws in a group.
+ *
  * Extra `layers` passed with a recipe are painted on top of its stack.
  *
  * The built-ins are JSON documents (`recipes/<name>.json`) defined with
@@ -69,11 +71,15 @@ export const recipes = Object.freeze(Object.fromEntries(BUILT_IN.map((name) => [
  */
 export function applyOverrides(layers, options) {
   return layers.flatMap((layer) => {
-    if (!layer.id || !Object.hasOwn(options, layer.id)) return [layer];
+    // a group's own layers take overrides too (1.10.0): `figure: { motion }` reaches a figure drawn in a group
+    const inner = /** @type {any} */ (layer).type === 'group' && Array.isArray(/** @type {any} */ (layer).layers)
+      ? /** @type {any} */ ({ ...layer, layers: applyOverrides(/** @type {any} */ (layer).layers, options) })
+      : layer;
+    if (!layer.id || !Object.hasOwn(options, layer.id)) return [inner];
     const v = options[layer.id];
     if (v === false || v === null) return [];
-    if (v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Uint8Array)) return [/** @type {any} */ ({ ...layer, ...v, type: layer.type })];
-    return [layer];
+    if (v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Uint8Array)) return [/** @type {any} */ ({ ...inner, ...v, type: layer.type })];
+    return [inner];
   });
 }
 

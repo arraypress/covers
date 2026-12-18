@@ -77,3 +77,12 @@ test("fit: 'wrap' never breaks a word: a long one shrinks the size instead", asy
   // one word on one line filling the width, as `fit: 'width'` sets it (it used to break across three lines)
   assert.equal(await draw('wrap'), await draw('width'));
 });
+
+test('a layer in a group takes an option named after it: centrepiece\'s figure moves alone', async () => {
+  const json = await load('centrepiece');
+  const still = await renderSvg(base(json));
+  const moving = await renderSvg(base(json, { figure: { motion: { rotate: 360, duration: 8, easing: 'linear' } } }));
+  assert.notEqual(moving, still);
+  assert.match(moving, /@keyframes/);
+  assert.equal(await renderSvg(base(json, { figure: false })).then((s) => s.includes('M64 64')), false, 'false removes it');
+});

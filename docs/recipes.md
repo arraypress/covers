@@ -6,6 +6,8 @@ A recipe returns a stack of layers with ids. Customise any of them by id:
 - an **object** is merged into the layer: `mesh: { blur: '16vmax' }`, `title: { content: 'Hello', size: 96 }`
 - **`false`** removes it: `grain: false`
 
+A layer inside a `group` takes them too (1.10.0): `figure: { motion: 'breathe' }` moves `centrepiece`'s figure and leaves its type still.
+
 ```js
 await renderImage({
   recipe: 'gridTitle',

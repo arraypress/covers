@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`centrepiece` on a wide canvas** draws a banner: the field and the figure alone, no type (the platforms set the
   name over a header), centred across at `bannerX` and `bannerScale` per cent of the height tall; a glowing field
   follows it. For a Spotify header, YouTube channel art or a Bandcamp header.
+- An option named after a layer now reaches a layer inside a `group` too (an object merges into it, `false` removes
+  it), so `figure: { motion }` moves `centrepiece`'s figure alone for a square motion loop. Top-level layers work as
+  before.
 - Formats: `spotify-header` (2660×1140), `apple-music-motion` (3840×3840) and `apple-music-motion-tall` (2048×2732).
 
 ### Fixed
