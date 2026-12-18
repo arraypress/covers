@@ -1,0 +1,228 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "name": "ring",
+  "description": "A ring of type: the mark centred in the accent and the artist and title run round it in tracked caps, spaced to close the circle (once, twice or three times round), on a hairline ring or none. The catalogue number small bottom right. Slots: {mark}, {artist}, {title}, {catalog}, the palette (bg, text, accent). Params: scale, gap, repeat, rule, small. Fonts: Inter Tight.",
+  "requires": [
+    "mark"
+  ],
+  "params": {
+    "artist": "Artist",
+    "title": "Title",
+    "catalog": "",
+    "scale": 0.4,
+    "gap": 96,
+    "repeat": "2",
+    "rule": "line",
+    "small": 30
+  },
+  "controls": {
+    "scale": {
+      "label": "Mark size",
+      "min": 0.25,
+      "max": 0.5,
+      "step": 0.01,
+      "help": "The mark's share of the cover's width."
+    },
+    "gap": {
+      "label": "Ring gap",
+      "min": 48,
+      "max": 160,
+      "step": 2,
+      "help": "From the mark to the type."
+    },
+    "repeat": {
+      "label": "Times round",
+      "enum": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "rule": {
+      "label": "Ring",
+      "enum": [
+        "line",
+        "none"
+      ]
+    },
+    "small": {
+      "label": "Type size",
+      "min": 20,
+      "max": 48,
+      "step": 1
+    }
+  },
+  "vars": {
+    "once": {
+      "upper": "{artist}  ·  {title}  ·  "
+    }
+  },
+  "layers": [
+    {
+      "id": "field",
+      "type": "solid",
+      "color": "@bg"
+    },
+    {
+      "id": "cover",
+      "type": "group",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "fit": "cover",
+      "layers": [
+        {
+          "id": "mark",
+          "type": "icon",
+          "markup": "{mark}",
+          "size": {
+            "mul": [
+              "{scale}",
+              1000
+            ]
+          },
+          "x": {
+            "div": [
+              {
+                "sub": [
+                  1000,
+                  {
+                    "mul": [
+                      "{scale}",
+                      1000
+                    ]
+                  }
+                ]
+              },
+              2
+            ]
+          },
+          "y": {
+            "div": [
+              {
+                "sub": [
+                  1000,
+                  {
+                    "mul": [
+                      "{scale}",
+                      1000
+                    ]
+                  }
+                ]
+              },
+              2
+            ]
+          },
+          "color": "@accent"
+        },
+        {
+          "id": "rule",
+          "type": "shape",
+          "when": {
+            "rule": "line"
+          },
+          "kind": "circle",
+          "cx": 500,
+          "cy": 500,
+          "r": {
+            "sub": [
+              {
+                "add": [
+                  {
+                    "mul": [
+                      "{scale}",
+                      500
+                    ]
+                  },
+                  "{gap}"
+                ]
+              },
+              {
+                "mul": [
+                  "{small}",
+                  0.9
+                ]
+              }
+            ]
+          },
+          "fill": "none",
+          "stroke": "@text",
+          "strokeWidth": 1.5,
+          "opacity": 0.55
+        },
+        {
+          "id": "ring",
+          "type": "text",
+          "content": {
+            "if": {
+              "repeat": "3"
+            },
+            "then": {
+              "upper": "{artist}  ·  {title}  ·  {artist}  ·  {title}  ·  {artist}  ·  {title}  ·  "
+            },
+            "else": {
+              "if": {
+                "repeat": "2"
+              },
+              "then": {
+                "upper": "{artist}  ·  {title}  ·  {artist}  ·  {title}  ·  "
+              },
+              "else": {
+                "upper": "{artist}  ·  {title}  ·  "
+              }
+            }
+          },
+          "font": "Inter Tight",
+          "weight": 600,
+          "size": "{small}",
+          "letterSpacing": 0.14,
+          "path": {
+            "kind": "circle",
+            "cx": 500,
+            "cy": 500,
+            "r": {
+              "add": [
+                {
+                  "mul": [
+                    "{scale}",
+                    500
+                  ]
+                },
+                "{gap}"
+              ]
+            },
+            "start": 0
+          },
+          "fitPath": true,
+          "color": "@text"
+        },
+        {
+          "id": "catalog",
+          "type": "text",
+          "when": "catalog",
+          "content": "{catalog}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 400,
+          "size": {
+            "mul": [
+              "{small}",
+              0.6
+            ]
+          },
+          "letterSpacing": 0.06,
+          "x": 956,
+          "y": 956,
+          "align": "right",
+          "maxWidth": 320,
+          "maxLines": 1,
+          "color": "@text",
+          "opacity": 0.75
+        }
+      ]
+    }
+  ]
+}

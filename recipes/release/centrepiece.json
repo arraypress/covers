@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "name": "centrepiece",
-  "description": "The club-label cover: one figure centred on a flat field, a third to two thirds of the width, solid, as an outline or in a gradient that fades into the field; the artist and title set small (top left, bottom left, or centred under the figure), the label's mark, name and catalogue number small bottom right. On a tall canvas (a Spotify Canvas) only the field and the figure, bigger: no type. Slots: {mark} (the figure), {artist}, {title}, {label}, {catalog}, {logo} (the label's mark, optional), the palette (bg = the field, accent = the figure and the title, text = the artist and the label). Params: scale, fill, stroke, fade, angle, type, field, small. Fonts: Inter Tight.",
+  "description": "The club-label cover: one figure centred on a flat field, a third to two thirds of the width, solid, as an outline or in a gradient that fades into the field; the artist and title set small (top left, bottom left, or centred under the figure), the label's mark, name and catalogue number small bottom right. On a tall canvas (a Spotify Canvas) only the field and the figure, bigger: no type. On a wide canvas (a Spotify header, YouTube channel art, a Bandcamp header) a banner: the field and the figure alone, at bannerX across and bannerScale per cent of the height. Slots: {mark} (the figure), {artist}, {title}, {label}, {catalog}, {logo} (the label's mark, optional), the palette (bg = the field, accent = the figure and the title, text = the artist and the label). Params: scale, fill, stroke, fade, angle, type, field, small, bannerX, bannerScale. Fonts: Inter Tight.",
   "requires": [
     "mark"
   ],
@@ -18,7 +18,9 @@
     "angle": 135,
     "type": "top-left",
     "field": "flat",
-    "small": 30
+    "small": 30,
+    "bannerX": 0.5,
+    "bannerScale": 62
   },
   "controls": {
     "mark": { "label": "Figure", "type": "mark" },
@@ -30,7 +32,9 @@
     "type": { "label": "Type", "enum": ["top-left", "bottom-left", "under"] },
     "field": { "label": "Field", "enum": ["flat", "glow", "grain"] },
     "small": { "label": "Type size", "min": 20, "max": 48, "step": 1 },
-    "logo": { "label": "Label mark", "type": "mark" }
+    "logo": { "label": "Label mark", "type": "mark" },
+    "bannerX": { "label": "Banner place", "min": 0.1, "max": 0.9, "step": 0.01, "help": "On a wide canvas (a header or banner): where the figure's centre sits across, as a share of the width." },
+    "bannerScale": { "label": "Banner size", "min": 20, "max": 90, "step": 1, "help": "On a wide canvas: the figure's size, as a share of the height." }
   },
   "vars": {
     "figure": {
@@ -58,7 +62,7 @@
       "id": "glow",
       "type": "radial",
       "when": { "field": "glow" },
-      "x": 0.5,
+      "x": { "if": { "aspect": "wide" }, "then": "{bannerX}", "else": 0.5 },
       "y": 0.5,
       "radius": "62vmin",
       "colors": [
@@ -69,7 +73,7 @@
     {
       "id": "cover",
       "type": "group",
-      "when": { "not": { "aspect": "tall" } },
+      "when": { "aspect": "square" },
       "viewBox": [0, 0, 1000, 1000],
       "fit": "cover",
       "layers": [
@@ -191,6 +195,22 @@
           "size": { "mul": ["{scale}", 1300] },
           "x": { "div": [{ "sub": [1000, { "mul": ["{scale}", 1300] }] }, 2] },
           "y": { "div": [{ "sub": [1778, { "mul": ["{scale}", 1300] }] }, 2] },
+          "fill": "$paint",
+          "color": "@accent"
+        }
+      ]
+    },
+    {
+      "id": "banner",
+      "type": "group",
+      "when": { "aspect": "wide" },
+      "layers": [
+        {
+          "id": "band",
+          "type": "icon",
+          "markup": "$figure",
+          "size": "{bannerScale}vmin",
+          "position": { "x": "{bannerX}", "y": 0.5 },
           "fill": "$paint",
           "color": "@accent"
         }

@@ -1,0 +1,371 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "name": "wallpaper",
+  "description": "The mark as wallpaper: a brick repeat of the mark (`cols` across, every other row shifted half a tile) in the accent, or in the accent and the type colour by turns, full bleed, and a band of the field colour across it holding the artist (bold) and title, with the catalogue number at its right end. Slots: {mark}, {artist}, {title}, {catalog}, the palette (bg, text, accent). Params: cols, tone, band, small. Fonts: Inter Tight.",
+  "requires": [
+    "mark"
+  ],
+  "params": {
+    "artist": "Artist",
+    "title": "Title",
+    "catalog": "",
+    "cols": 5,
+    "tone": "one",
+    "band": "middle",
+    "small": 30
+  },
+  "controls": {
+    "cols": {
+      "label": "Tiles across",
+      "min": 3,
+      "max": 9,
+      "step": 1
+    },
+    "tone": {
+      "label": "Colours",
+      "enum": [
+        "one",
+        "two"
+      ]
+    },
+    "band": {
+      "label": "Band",
+      "enum": [
+        "middle",
+        "bottom",
+        "none"
+      ]
+    },
+    "small": {
+      "label": "Type size",
+      "min": 20,
+      "max": 48,
+      "step": 1
+    }
+  },
+  "vars": {
+    "step": {
+      "div": [
+        1000,
+        "{cols}"
+      ]
+    },
+    "tile": {
+      "mul": [
+        {
+          "div": [
+            1000,
+            "{cols}"
+          ]
+        },
+        0.64
+      ]
+    },
+    "bandY": {
+      "if": {
+        "band": "bottom"
+      },
+      "then": {
+        "sub": [
+          956,
+          {
+            "mul": [
+              "{small}",
+              3.6
+            ]
+          }
+        ]
+      },
+      "else": {
+        "sub": [
+          500,
+          {
+            "mul": [
+              "{small}",
+              1.8
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "field",
+      "type": "solid",
+      "color": "@bg"
+    },
+    {
+      "id": "cover",
+      "type": "group",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "fit": "cover",
+      "layers": [
+        {
+          "id": "tiles",
+          "type": "repeat",
+          "rows": {
+            "add": [
+              {
+                "div": [
+                  "{cols}",
+                  2
+                ]
+              },
+              1
+            ]
+          },
+          "cols": {
+            "add": [
+              "{cols}",
+              1
+            ]
+          },
+          "step": [
+            "$step",
+            {
+              "mul": [
+                "$step",
+                2
+              ]
+            }
+          ],
+          "x": {
+            "mul": [
+              "$step",
+              0.5
+            ]
+          },
+          "y": {
+            "mul": [
+              "$step",
+              0.5
+            ]
+          },
+          "layer": {
+            "type": "icon",
+            "markup": "{mark}",
+            "size": "$tile",
+            "x": {
+              "mul": [
+                "$tile",
+                -0.5
+              ]
+            },
+            "y": {
+              "mul": [
+                "$tile",
+                -0.5
+              ]
+            },
+            "color": "@accent"
+          },
+          "odd": {
+            "color": {
+              "if": {
+                "tone": "two"
+              },
+              "then": "@text",
+              "else": "@accent"
+            }
+          }
+        },
+        {
+          "id": "tiles-shifted",
+          "type": "repeat",
+          "rows": {
+            "add": [
+              {
+                "div": [
+                  "{cols}",
+                  2
+                ]
+              },
+              1
+            ]
+          },
+          "cols": {
+            "add": [
+              "{cols}",
+              1
+            ]
+          },
+          "step": [
+            "$step",
+            {
+              "mul": [
+                "$step",
+                2
+              ]
+            }
+          ],
+          "x": 0,
+          "y": {
+            "mul": [
+              "$step",
+              1.5
+            ]
+          },
+          "layer": {
+            "type": "icon",
+            "markup": "{mark}",
+            "size": "$tile",
+            "x": {
+              "mul": [
+                "$tile",
+                -0.5
+              ]
+            },
+            "y": {
+              "mul": [
+                "$tile",
+                -0.5
+              ]
+            },
+            "color": "@accent"
+          },
+          "odd": {
+            "color": {
+              "if": {
+                "tone": "two"
+              },
+              "then": "@text",
+              "else": "@accent"
+            }
+          }
+        },
+        {
+          "id": "band",
+          "type": "shape",
+          "when": {
+            "not": {
+              "band": "none"
+            }
+          },
+          "kind": "rect",
+          "x": 0,
+          "y": "$bandY",
+          "width": 1000,
+          "height": {
+            "mul": [
+              "{small}",
+              3.6
+            ]
+          },
+          "fill": "@bg"
+        },
+        {
+          "id": "artist",
+          "type": "text",
+          "when": {
+            "not": {
+              "band": "none"
+            }
+          },
+          "content": "{artist}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 700,
+          "size": "{small}",
+          "letterSpacing": 0.01,
+          "x": 44,
+          "y": {
+            "add": [
+              "$bandY",
+              {
+                "mul": [
+                  "{small}",
+                  1.55
+                ]
+              }
+            ]
+          },
+          "align": "left",
+          "maxWidth": 640,
+          "maxLines": 1,
+          "fit": "shrink",
+          "color": "@text"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "when": {
+            "not": {
+              "band": "none"
+            }
+          },
+          "content": "{title}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 500,
+          "size": "{small}",
+          "letterSpacing": 0.01,
+          "x": 44,
+          "y": {
+            "add": [
+              "$bandY",
+              {
+                "mul": [
+                  "{small}",
+                  2.75
+                ]
+              }
+            ]
+          },
+          "align": "left",
+          "maxWidth": 640,
+          "maxLines": 1,
+          "fit": "shrink",
+          "color": "@accent"
+        },
+        {
+          "id": "catalog",
+          "type": "text",
+          "when": {
+            "all": [
+              "catalog",
+              {
+                "not": {
+                  "band": "none"
+                }
+              }
+            ]
+          },
+          "content": "{catalog}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 400,
+          "size": {
+            "mul": [
+              "{small}",
+              0.6
+            ]
+          },
+          "letterSpacing": 0.06,
+          "x": 956,
+          "y": {
+            "add": [
+              "$bandY",
+              {
+                "mul": [
+                  "{small}",
+                  2.75
+                ]
+              }
+            ]
+          },
+          "align": "right",
+          "maxWidth": 320,
+          "maxLines": 1,
+          "color": "@text",
+          "opacity": 0.75
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,9 @@
 |---|---|---|
 | `release` | 3000×3000 | Release cover art (Spotify, Apple Music, Bandcamp). See [lint](#lint). |
 | `spotify-canvas` | 1080×1920 | Central; the player covers the bottom third (measured). Canvas should carry no text. |
+| `spotify-header` | 2660×1140 | Spotify for Artists' header image; the artist's name sits over its bottom left. |
+| `apple-music-motion` | 3840×3840 | Apple Music motion artwork, square: a seamless loop, delivered through a distributor. |
+| `apple-music-motion-tall` | 2048×2732 | Apple Music motion artwork, tall (3:4). |
 | `bandcamp-header` | 975×180 | Bandcamp's custom header width (40–180 tall). |
 | `instagram-post` | 1080×1350 | The central square (some previews crop to it). |
 | `instagram-square` | 1080×1080 | |

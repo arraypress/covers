@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "name": "volume",
+  "description": "The number as the artwork: the release's number (`number`: 01, 2, IV, B-side) set huge in the accent across the lower two-thirds, flush left, solid or as an outline; the artist and title small top left, the mark small top right in the type colour, the catalogue number under it. Made for a series: the same cover with the next number and the next colour for each release. Slots: {mark}, {artist}, {title}, {catalog}, the palette (bg, text, accent). Params: number, numeral, small. Fonts: Inter Tight.",
+  "requires": [
+    "mark"
+  ],
+  "params": {
+    "artist": "Artist",
+    "title": "Title",
+    "catalog": "",
+    "number": "01",
+    "numeral": "solid",
+    "small": 30
+  },
+  "controls": {
+    "number": {
+      "label": "Number",
+      "help": "The release's number in its series: 01, 2, IV."
+    },
+    "numeral": {
+      "label": "Number",
+      "enum": [
+        "solid",
+        "outline"
+      ]
+    },
+    "small": {
+      "label": "Type size",
+      "min": 20,
+      "max": 48,
+      "step": 1
+    }
+  },
+  "layers": [
+    {
+      "id": "field",
+      "type": "solid",
+      "color": "@bg"
+    },
+    {
+      "id": "cover",
+      "type": "group",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "fit": "cover",
+      "layers": [
+        {
+          "id": "numeral",
+          "type": "text",
+          "when": {
+            "numeral": "solid"
+          },
+          "content": "{number}",
+          "font": "Inter Tight",
+          "weight": 800,
+          "size": 900,
+          "letterSpacing": -0.05,
+          "lineHeight": 0.9,
+          "x": 30,
+          "y": 958,
+          "align": "left",
+          "maxWidth": 940,
+          "maxLines": 1,
+          "fit": "shrink",
+          "minSize": 160,
+          "color": "@accent"
+        },
+        {
+          "id": "numeral-outline",
+          "type": "text",
+          "when": {
+            "numeral": "outline"
+          },
+          "content": "{number}",
+          "font": "Inter Tight",
+          "weight": 800,
+          "size": 900,
+          "letterSpacing": -0.05,
+          "lineHeight": 0.9,
+          "x": 30,
+          "y": 958,
+          "align": "left",
+          "maxWidth": 940,
+          "maxLines": 1,
+          "fit": "shrink",
+          "minSize": 160,
+          "fill": "none",
+          "stroke": "@accent",
+          "strokeWidth": 8
+        },
+        {
+          "id": "artist",
+          "type": "text",
+          "content": "{artist}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 700,
+          "size": "{small}",
+          "letterSpacing": 0.01,
+          "x": 44,
+          "y": 74,
+          "align": "left",
+          "maxWidth": 620,
+          "maxLines": 2,
+          "fit": "shrink",
+          "lineHeight": 1.12,
+          "color": "@text"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "content": "{title}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 500,
+          "size": "{small}",
+          "letterSpacing": 0.01,
+          "x": 44,
+          "y": {
+            "add": [
+              74,
+              {
+                "mul": [
+                  "{small}",
+                  1.2
+                ]
+              }
+            ]
+          },
+          "align": "left",
+          "maxWidth": 620,
+          "maxLines": 2,
+          "fit": "shrink",
+          "lineHeight": 1.12,
+          "color": "@accent"
+        },
+        {
+          "id": "mark",
+          "type": "icon",
+          "markup": "{mark}",
+          "size": 132,
+          "x": 824,
+          "y": 44,
+          "color": "@text"
+        },
+        {
+          "id": "catalog",
+          "type": "text",
+          "when": "catalog",
+          "content": "{catalog}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 400,
+          "size": {
+            "mul": [
+              "{small}",
+              0.6
+            ]
+          },
+          "letterSpacing": 0.06,
+          "x": 956,
+          "y": 222,
+          "align": "right",
+          "maxWidth": 320,
+          "maxLines": 1,
+          "color": "@text",
+          "opacity": 0.75
+        }
+      ]
+    }
+  ]
+}

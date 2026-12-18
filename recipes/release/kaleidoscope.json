@@ -1,0 +1,239 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "name": "kaleidoscope",
+  "description": "A kaleidoscope: the mark repeated round the centre (`count` times, 4 to 12), every other copy mirrored so neighbours meet as reflections, in the accent or in the accent and the type colour by turns; the artist and title small top left, the catalogue number bottom right. Slots: {mark}, {artist}, {title}, {catalog}, the palette (bg, text, accent). Params: count, size, radius, tone, small. Fonts: Inter Tight.",
+  "requires": [
+    "mark"
+  ],
+  "params": {
+    "artist": "Artist",
+    "title": "Title",
+    "catalog": "",
+    "count": "8",
+    "size": 0.2,
+    "radius": 0.24,
+    "tone": "one",
+    "small": 30
+  },
+  "controls": {
+    "count": {
+      "label": "Copies",
+      "enum": [
+        "4",
+        "6",
+        "8",
+        "10",
+        "12"
+      ]
+    },
+    "size": {
+      "label": "Mark size",
+      "min": 0.12,
+      "max": 0.32,
+      "step": 0.01,
+      "help": "Each copy's share of the cover's width."
+    },
+    "radius": {
+      "label": "Spread",
+      "min": 0.08,
+      "max": 0.32,
+      "step": 0.01,
+      "help": "From the centre to each copy, as a share of the width."
+    },
+    "tone": {
+      "label": "Colours",
+      "enum": [
+        "one",
+        "two"
+      ]
+    },
+    "small": {
+      "label": "Type size",
+      "min": 20,
+      "max": 48,
+      "step": 1
+    }
+  },
+  "vars": {
+    "s": {
+      "mul": [
+        "{size}",
+        1000
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "field",
+      "type": "solid",
+      "color": "@bg"
+    },
+    {
+      "id": "cover",
+      "type": "group",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "fit": "cover",
+      "layers": [
+        {
+          "id": "petals",
+          "type": "defs",
+          "layers": [
+            {
+              "id": "petal",
+              "type": "icon",
+              "markup": "{mark}",
+              "size": "$s",
+              "x": {
+                "mul": [
+                  "$s",
+                  -0.5
+                ]
+              },
+              "y": {
+                "mul": [
+                  "$s",
+                  -0.5
+                ]
+              },
+              "color": "@accent"
+            },
+            {
+              "id": "petal2",
+              "type": "icon",
+              "markup": "{mark}",
+              "size": "$s",
+              "x": {
+                "mul": [
+                  "$s",
+                  -0.5
+                ]
+              },
+              "y": {
+                "mul": [
+                  "$s",
+                  -0.5
+                ]
+              },
+              "color": {
+                "if": {
+                  "tone": "two"
+                },
+                "then": "@text",
+                "else": "@accent"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring",
+          "type": "repeat",
+          "count": "{count}",
+          "cx": 500,
+          "cy": {
+            "add": [
+              500,
+              {
+                "mul": [
+                  "{small}",
+                  0.6
+                ]
+              }
+            ]
+          },
+          "radius": {
+            "mul": [
+              "{radius}",
+              1000
+            ]
+          },
+          "start": 0,
+          "layer": {
+            "type": "use",
+            "ref": "petal"
+          },
+          "odd": {
+            "ref": "petal2",
+            "scale": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "artist",
+          "type": "text",
+          "content": "{artist}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 700,
+          "size": "{small}",
+          "letterSpacing": 0.01,
+          "x": 44,
+          "y": 74,
+          "align": "left",
+          "maxWidth": 620,
+          "maxLines": 2,
+          "fit": "shrink",
+          "lineHeight": 1.12,
+          "color": "@text"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "content": "{title}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 500,
+          "size": "{small}",
+          "letterSpacing": 0.01,
+          "x": 44,
+          "y": {
+            "add": [
+              74,
+              {
+                "mul": [
+                  "{small}",
+                  1.2
+                ]
+              }
+            ]
+          },
+          "align": "left",
+          "maxWidth": 620,
+          "maxLines": 2,
+          "fit": "shrink",
+          "lineHeight": 1.12,
+          "color": "@accent"
+        },
+        {
+          "id": "catalog",
+          "type": "text",
+          "when": "catalog",
+          "content": "{catalog}",
+          "transform": "uppercase",
+          "font": "Inter Tight",
+          "weight": 400,
+          "size": {
+            "mul": [
+              "{small}",
+              0.6
+            ]
+          },
+          "letterSpacing": 0.06,
+          "x": 956,
+          "y": 956,
+          "align": "right",
+          "maxWidth": 320,
+          "maxLines": 1,
+          "color": "@text",
+          "opacity": 0.75
+        }
+      ]
+    }
+  ]
+}

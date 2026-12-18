@@ -43,6 +43,9 @@ export const FORMATS = Object.freeze({
   // Release and streaming
   release: { width: 3000, height: 3000, unit: 'px', label: 'Release cover art (Spotify, Apple Music, Bandcamp; 3000×3000)' },
   'spotify-canvas': { width: 1080, height: 1920, unit: 'px', label: 'Spotify Canvas (9:16; a still frame or the poster for one)', zones: { safe: [60, 320, 960, 1040], avoid: [{ name: 'track info and controls', rect: [0, 1360, 1080, 560] }, { name: 'header', rect: [0, 0, 1080, 320] }], source: 'Spotify asks that Canvas carries no text and keeps its focus central; the player UI covers the bottom third (measured).' } },
+  'spotify-header': { width: 2660, height: 1140, unit: 'px', label: 'Spotify artist header (2660×1140; the artist\'s name is set over its bottom left)' },
+  'apple-music-motion': { width: 3840, height: 3840, unit: 'px', label: 'Apple Music motion artwork, square (3840×3840, a seamless loop)' },
+  'apple-music-motion-tall': { width: 2048, height: 2732, unit: 'px', label: 'Apple Music motion artwork, tall (3:4, 2048×2732, a seamless loop)' },
   'bandcamp-header': { width: 975, height: 180, unit: 'px', label: 'Bandcamp custom header (975 wide, 40–180 tall)' },
   // Social
   'instagram-post': { width: 1080, height: 1350, unit: 'px', label: 'Instagram post, 4:5 (1080×1350)', zones: { safe: [54, 135, 972, 1080], crops: [{ name: 'profile grid (3:4)', rect: [0, 0, 1080, 1350] }, { name: 'square', rect: [0, 135, 1080, 1080] }], source: '1080×1350 is Instagram\'s portrait size; older grid and some previews crop to the central square, so key type stays in it.' } },

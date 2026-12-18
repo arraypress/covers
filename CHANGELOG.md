@@ -5,6 +5,30 @@ All notable changes to `@arraypress/covers` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0] — 2026-12-18
+
+### Added
+
+- Four release covers that need only a mark, in `recipes/release/`, each with `controls` for an editor:
+  - **`volume`**: the release's number (`number`: 01, 2, IV, B-side) set huge in the accent across the lower
+    two-thirds, solid or as an outline (`numeral`), the artist and title small top left and the mark small top right.
+    Made for a series: the same cover with the next number and colour for each release.
+  - **`ring`**: the mark centred and the artist and title run round it in tracked caps, spaced to close the circle
+    once, twice or three times (`repeat`), on a hairline ring or none (`rule`); `scale`, `gap`.
+  - **`wallpaper`**: the mark as a brick repeat (`cols` across, every other row shifted half a tile), in one colour or
+    two by turns (`tone`), under a band of the field colour holding the artist and title (`band`: middle, bottom, none).
+  - **`kaleidoscope`**: the mark repeated round the centre (`count`, 4–12), every other copy mirrored, in one colour or
+    two (`tone`); `size`, `radius`.
+- **`centrepiece` on a wide canvas** draws a banner: the field and the figure alone, no type (the platforms set the
+  name over a header), centred across at `bannerX` and `bannerScale` per cent of the height tall; a glowing field
+  follows it. For a Spotify header, YouTube channel art or a Bandcamp header.
+- Formats: `spotify-header` (2660×1140), `apple-music-motion` (3840×3840) and `apple-music-motion-tall` (2048×2732).
+
+### Changed
+
+- `centrepiece`'s cover group draws on a square canvas only (it drew on every canvas but a tall one), so a wide
+  canvas gets the banner instead of a cropped cover. Square covers are unchanged.
+
 ## [1.9.0] — 2026-12-18
 
 ### Added

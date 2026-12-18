@@ -13,7 +13,7 @@ export interface Zones {
 
 /** The named formats. */
 export type FormatName =
-  | 'release' | 'spotify-canvas' | 'bandcamp-header'
+  | 'release' | 'spotify-canvas' | 'spotify-header' | 'apple-music-motion' | 'apple-music-motion-tall' | 'bandcamp-header'
   | 'instagram-post' | 'instagram-square' | 'instagram-story' | 'instagram-reel' | 'youtube-thumbnail' | 'youtube-banner' | 'og'
   | 'avatar' | 'x-avatar' | 'youtube-avatar' | 'x-header' | 'linkedin-banner' | 'linkedin-company' | 'facebook-cover'
   | 'twitch-banner' | 'discord-banner' | 'discord-profile' | 'bluesky-banner' | 'pinterest' | 'tiktok-cover'
