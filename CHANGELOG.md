@@ -5,6 +5,18 @@ All notable changes to `@arraypress/covers` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] — 2026-12-18
+
+### Added
+
+- **`recipes/release/centrepiece.json`**, the club-label cover: one figure (`{mark}`) centred on a flat field at a
+  `scale` of the width, `fill` solid, outline (`stroke`, on the mark's 512 grid) or a gradient that fades into the
+  field (`fade`, `angle`); the artist and title set small in Inter Tight at the top left, bottom left or centred under
+  the figure (`type`); the label's mark (`{logo}`), name (`{label}`) and catalogue number (`{catalog}`) small at the
+  bottom right, each optional; a flat, glowing or grainy field (`field`). On a tall canvas (`format: 'spotify-canvas'`)
+  it draws the field and a bigger figure only, no type, as Spotify asks of a Canvas. Its `controls` give an editor
+  every choice and range.
+
 ## [1.8.2] — 2026-11-15
 
 ### Changed
