@@ -13,7 +13,7 @@
  */
 
 import { len } from '@logomarks/image-effects/length';
-import { toHex } from '@logomarks/image-effects/color';
+import { toHex } from '../color.js';
 import { faceFor } from './line.js';
 import { shapeText } from './fallback.js';
 

@@ -5,6 +5,16 @@ All notable changes to `@arraypress/covers` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.0] — 2026-12-18
+
+### Added
+
+- **See-through palette colours.** A palette's `bg`, `text` or `accent` given with opacity (`#ff6a4d66`, `#f008`,
+  `rgba(255, 106, 77, 0.4)`, `rgb(255 106 77 / 40%)`) paints with it: the cover's SVG carries `#rrggbbaa`, and the
+  raster keeps it (a see-through field gives a transparent PNG). Everything worked out from a colour (the mode, mixes,
+  `muted`, `surface`, contrast, auto colour) uses it opaque. For editors with an opacity slider beside each colour.
+  Covers' own `toHex` (`src/color.js`) keeps the opacity; the exported `toHex` is unchanged.
+
 ## [1.10.0] — 2026-12-18
 
 ### Added

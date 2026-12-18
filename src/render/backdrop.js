@@ -5,7 +5,7 @@
  * @module render/backdrop
  */
 
-import { toHex } from '@logomarks/image-effects/color';
+import { toHex } from '../color.js';
 import { pixelsOf } from '@logomarks/image-effects/raster';
 
 /**

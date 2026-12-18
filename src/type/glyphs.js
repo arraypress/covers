@@ -13,7 +13,7 @@
  */
 
 import { len } from '@logomarks/image-effects/length';
-import { toHex } from '@logomarks/image-effects/color';
+import { toHex } from '../color.js';
 
 /** @param {any} list @param {number} i @param {any} fallback @returns {any} The i-th of a cycled list (or a single value). */
 const at = (list, i, fallback) => (list == null ? fallback : Array.isArray(list) ? (list.length ? list[i % list.length] : fallback) : list);

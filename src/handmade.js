@@ -15,7 +15,7 @@ import { attrs, num } from '@logomarks/image-effects/svg';
 import { layerAttrs } from './layers/util.js';
 import { len } from '@logomarks/image-effects/length';
 import { regionPx } from './geometry.js';
-import { toHex } from '@logomarks/image-effects/color';
+import { toHex } from './color.js';
 import { resolveIcon, parseSvgIcon } from './icons.js';
 import { flattenBody, densify } from './flatten.js';
 

@@ -9,7 +9,7 @@
 
 import { attrs, num } from '@logomarks/image-effects/svg';
 import { len } from '@logomarks/image-effects/length';
-import { toHex } from '@logomarks/image-effects/color';
+import { toHex } from '../color.js';
 import { PRESETS } from './presets.js';
 import { tile } from './tile.js';
 

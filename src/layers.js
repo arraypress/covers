@@ -19,7 +19,7 @@ import { attrs, esc, num } from '@logomarks/image-effects/svg';
 import { imageMime } from '@logomarks/image-effects';
 import { len } from '@logomarks/image-effects/length';
 import { place, anchorAlign, unit, regionPx } from './geometry.js';
-import { toHex, mixOklab, toOklch, fromOklch } from '@logomarks/image-effects/color';
+import { toHex, mixOklab, toOklch, fromOklch } from './color.js';
 import { harfbuzz, loadFont, pickFont } from './fonts.js';
 import { layout, runPath, caseText } from './text.js';
 import { resolveIcon, parseSvgIcon } from './icons.js';

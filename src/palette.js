@@ -20,7 +20,7 @@
  */
 
 import { relativeLuminance, contrastRatio, readableOn, readableText } from '@arraypress/color-utils';
-import { toHex, toOklch, fromOklch, mixOklab } from '@logomarks/image-effects/color';
+import { toHex, toOklch, fromOklch, mixOklab, alphaOf } from './color.js';
 
 /**
  * Curated presets. Each is a full palette; the light ones pair with the
@@ -86,12 +86,12 @@ export function derivePalette({ accent, bg, text, colors, mode } = /** @type {an
         { l: 0.92, c: 0.045, h: hue + 180 },
       ];
 
-  return finish({
+  return keepAlpha(finish({
     bg: base,
     colors: colors?.length ? colors.map(toHex) : derived.map((c) => fromOklch({ ...c, c: c.c * chroma })),
     text: text ? toHex(text) : undefined,
     accent: acc,
-  });
+  }), { bg, text, accent });
 }
 
 /**
@@ -132,7 +132,7 @@ export function resolvePalette(input) {
     if (!input.colors?.length && input.accent) return derivePalette(/** @type {any} */ (input));
     const bg = toHex(input.bg ?? '#ffffff');
     const colors = (input.colors?.length ? input.colors : [input.accent ?? (modeOf(bg) === 'dark' ? '#ffffff' : '#000000')]).map(toHex);
-    return finish({
+    return keepAlpha(finish({
       bg,
       colors,
       text: input.text ? toHex(input.text) : undefined,
@@ -140,7 +140,7 @@ export function resolvePalette(input) {
       muted: input.muted ? toHex(input.muted) : undefined,
       surface: input.surface ? toHex(input.surface) : undefined,
       onAccent: input.onAccent ? toHex(input.onAccent) : undefined,
-    });
+    }), { bg: input.bg, text: input.text, accent: input.accent });
   }
   throw new TypeError('A palette is a preset name, a colour, an array of colours or an object');
 }
@@ -154,6 +154,27 @@ export function resolvePalette(input) {
 export function modeOf(bg) {
   // 0.18 is where black and white text have equal contrast on a surface.
   return relativeLuminance(bg) > 0.18 ? 'light' : 'dark';
+}
+
+/**
+ * The palette with each role given its opacity back (1.11.0): a `bg`, `text` or `accent` given see-through comes out
+ * as `#rrggbbaa`, which SVG paints as is. Everything derived (the mode, `muted`, `surface`, `onAccent`, the gradient
+ * colours, contrast) was worked out on the opaque colour.
+ *
+ * @param {import('./index.js').Palette} p
+ * @param {{ bg?: unknown, text?: unknown, accent?: unknown }} given
+ * @returns {import('./index.js').Palette}
+ */
+function keepAlpha(p, given) {
+  const out = /** @type {Record<string, unknown>} */ ({ ...p });
+  let changed = false;
+  for (const role of /** @type {const} */ (['bg', 'text', 'accent'])) {
+    const a = alphaOf(given[role]);
+    if (a >= 1) continue;
+    out[role] = `${String(p[role]).slice(0, 7)}${Math.round(a * 255).toString(16).padStart(2, '0')}`;
+    changed = true;
+  }
+  return changed ? /** @type {any} */ (Object.freeze(out)) : p;
 }
 
 /**

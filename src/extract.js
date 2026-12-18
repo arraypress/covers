@@ -5,7 +5,7 @@
  */
 
 import { loadBytes } from './platform/index.js';
-import { toOklch, fromOklch, toHex } from '@logomarks/image-effects/color';
+import { toOklch, fromOklch, toHex } from './color.js';
 import { createRng } from '@logomarks/image-effects/rng';
 
 /** @type {Map<string, Promise<string[]>>} */

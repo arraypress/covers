@@ -59,7 +59,7 @@ import { readableText } from '@arraypress/color-utils';
 import { createRng } from '@logomarks/image-effects/rng';
 import { len } from '@logomarks/image-effects/length';
 import { ANCHORS } from './geometry.js';
-import { toHex, mixOklab, mixOklch, onBackground, gradientAt } from '@logomarks/image-effects/color';
+import { toHex, mixOklab, mixOklch, onBackground, gradientAt } from './color.js';
 import { LAYERS, toneColor } from './layers.js';
 import { LAYER_OPTIONS, COMMON, MOTION_OPTIONS } from './layer-options.js';
 import { EFFECT_OPTIONS, EFFECT_COMMON, MASK_GRADIENTS } from '@logomarks/image-effects';

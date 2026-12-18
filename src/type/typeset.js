@@ -40,7 +40,7 @@
 import { attrs, esc, num } from '@logomarks/image-effects/svg';
 import { len } from '@logomarks/image-effects/length';
 import { place, anchorAlign, unit } from '../geometry.js';
-import { toHex } from '@logomarks/image-effects/color';
+import { toHex } from '../color.js';
 import { layout, caseText } from '../text.js';
 import { paint } from '../paint/index.js';
 import { pos, wrap } from '../layers/util.js';

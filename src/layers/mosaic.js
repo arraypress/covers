@@ -5,7 +5,7 @@
  */
 
 import { attrs, num } from '@logomarks/image-effects/svg';
-import { toHex } from '@logomarks/image-effects/color';
+import { toHex } from '../color.js';
 import { pixelGrid, pixelCoverage, pixelCells } from '@logomarks/core/edit';
 import { pos, wrap } from './util.js';
 import { markGeometry } from './mark-geometry.js';

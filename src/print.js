@@ -9,7 +9,7 @@ import { attrs, num, esc } from '@logomarks/image-effects/svg';
 import { layerAttrs } from './layers/util.js';
 import { len } from '@logomarks/image-effects/length';
 import { regionPx } from './geometry.js';
-import { toHex } from '@logomarks/image-effects/color';
+import { toHex } from './color.js';
 import { createRng } from '@logomarks/image-effects/rng';
 import { encodePngAsync, pngUri } from '@logomarks/image-effects/png';
 import { text as textLayer } from './layers.js';
