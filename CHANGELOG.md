@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   follows it. For a Spotify header, YouTube channel art or a Bandcamp header.
 - Formats: `spotify-header` (2660×1140), `apple-music-motion` (3840×3840) and `apple-music-motion-tall` (2048×2732).
 
+### Fixed
+
+- `fit: 'wrap'` broke a word wider than the line across lines ("ARTI / ST"). It now shrinks the size until the
+  longest word fits, then fills the width as before. In a browser, where the JavaScript outliner sets a variable
+  font at its default width, `headline`'s condensed name broke mid-word; it now wraps by words.
+
 ### Changed
 
 - `centrepiece`'s cover group draws on a square canvas only (it drew on every canvas but a tall one), so a wide

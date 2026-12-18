@@ -134,6 +134,12 @@ export async function typeset(layer, ctx) {
     lines = fitLines(content.split('\n').map((t) => ({ text: t, size })), layer.fit, justifyTo ?? maxWidth, natural);
   } else {
     const fitTo = justifyTo ?? maxWidth;
+    // `fit: 'wrap'` never breaks a word: a word wider than the line shrinks the size until it fits (it then fills the
+    // width below). A face drawn wider than the recipe expects (a variable font's default instance) wraps by words.
+    if (layer.fit === 'wrap' && Number.isFinite(fitTo)) {
+      const longest = Math.max(0, ...content.split(/\s+/).filter(Boolean).map((w) => natural({ text: w, size })));
+      if (longest > fitTo) size *= fitTo / longest;
+    }
     const set = layout({
       face,
       text: content,

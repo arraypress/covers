@@ -71,3 +71,9 @@ test('formats: the Spotify header and Apple Music motion artwork', () => {
   assert.deepEqual([FORMATS['apple-music-motion'].width, FORMATS['apple-music-motion'].height], [3840, 3840]);
   assert.deepEqual([FORMATS['apple-music-motion-tall'].width, FORMATS['apple-music-motion-tall'].height], [2048, 2732]);
 });
+
+test("fit: 'wrap' never breaks a word: a long one shrinks the size instead", async () => {
+  const draw = (fit) => renderSvg({ width: 600, height: 600, seed: 'w', layers: [{ id: 't', type: 'text', content: 'Extraordinarily', size: 300, maxWidth: 400, fit, anchor: 'top-left', margin: 0 }] });
+  // one word on one line filling the width, as `fit: 'width'` sets it (it used to break across three lines)
+  assert.equal(await draw('wrap'), await draw('width'));
+});
