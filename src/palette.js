@@ -19,7 +19,7 @@
  * @module palette
  */
 
-import { relativeLuminance, contrastRatio, readableOn, readableText } from '@arraypress/color-utils';
+import { relativeLuminance, contrastRatio, readableOn, readableText } from '@arraypress/colour';
 import { toHex, toOklch, fromOklch, mixOklab, alphaOf } from './color.js';
 
 /**

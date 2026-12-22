@@ -10,7 +10,7 @@ import {
 } from '../src/index.js';
 import { layout } from '../src/text.js';
 import { harfbuzz, loadFont, bundledFonts, decodeFont } from '../src/fonts.js';
-import { contrastRatio, relativeLuminance } from '@arraypress/color-utils';
+import { contrastRatio, relativeLuminance } from '@arraypress/colour';
 
 const photo = await sharp({ create: { width: 64, height: 40, channels: 3, background: '#3366cc' } }).png().toBuffer();
 

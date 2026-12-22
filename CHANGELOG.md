@@ -5,6 +5,15 @@ All notable changes to `@arraypress/covers` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.1] — 2026-12-22
+
+### Changed
+
+- Uses `@arraypress/colour` in place of `@arraypress/color-utils` (deprecated; the same functions). Every cover is drawn
+  as in 1.11.0.
+- The optional `@arraypress/waveform-gen` peer accepts 3.x as well as 2.x (`^2.2.0 || ^3.0.0`). Its `generatePeaks()`
+  is unchanged in 3, and a `waveform` layer decoded from audio draws the same SVG with either; 3 needs Node 22.12.
+
 ## [1.11.0] — 2026-12-18
 
 ### Added

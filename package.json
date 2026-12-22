@@ -1,6 +1,6 @@
 {
   "name": "@arraypress/covers",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "Covers, flyers, posters, release art, social formats and print stationery from one seed and a stack of layers: mesh gradients, grain, riso inks and halftones, knockout and justified type, torn paper, barcodes, safe zones and bleed, as SVG or WebP/PNG/AVIF/JPEG. Recipes are JSON. Runs in Node, browsers and Cloudflare Workers.",
   "type": "module",
   "main": "src/index.js",
@@ -84,13 +84,13 @@
     "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
-    "@arraypress/color-utils": "^1.3.0",
+    "@arraypress/colour": "^1.0.0",
     "@logomarks/core": "^0.1.5 || ^0.2.0",
     "@logomarks/image-effects": "^0.4.1 || ^0.5.0",
     "harfbuzzjs": "^1.6.3"
   },
   "peerDependencies": {
-    "@arraypress/waveform-gen": "^2.2.0",
+    "@arraypress/waveform-gen": "^2.2.0 || ^3.0.0",
     "@iconify-json/lucide": "*",
     "@iconify-json/simple-icons": "*",
     "sharp": ">=0.33.0"
@@ -110,7 +110,7 @@
     }
   },
   "devDependencies": {
-    "@arraypress/waveform-gen": "^2.2.0",
+    "@arraypress/waveform-gen": "^3.1.0",
     "@iconify-json/lucide": "^1.2.147",
     "@iconify-json/simple-icons": "^1.2.100",
     "@types/node": "^26.6.5",

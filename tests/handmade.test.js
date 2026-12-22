@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import { cover, renderSvg, renderImage } from '../src/index.js';
 import { flattenPath, flattenBody } from '../src/flatten.js';
 import { gridPath } from '../src/grid.js';
-import { relativeLuminance, contrastRatio } from '@arraypress/color-utils';
+import { relativeLuminance, contrastRatio } from '@arraypress/colour';
 
 const hexAt = (data, i) => '#' + [data[i], data[i + 1], data[i + 2]].map((v) => v.toString(16).padStart(2, '0')).join('');
 

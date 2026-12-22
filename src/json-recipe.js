@@ -55,7 +55,7 @@
  */
 
 import { readTextSync, node } from './platform/index.js';
-import { readableText } from '@arraypress/color-utils';
+import { readableText } from '@arraypress/colour';
 import { createRng } from '@logomarks/image-effects/rng';
 import { len } from '@logomarks/image-effects/length';
 import { ANCHORS } from './geometry.js';
